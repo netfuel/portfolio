@@ -35,15 +35,15 @@ const PANELS = [
     title: "Translate Connectors: Enterprise GA",
     meta: "Adobe Express · Design lead · handed to engineering",
     chip: "governed by default",
-    hook: "Extensibility grows up. Who can use a connector, who decides, and what happens when the answer is no.",
+    hook: "Who can use a connector, who decides, and what happens when the answer is no.",
     context:
-      "Taking connectors to enterprise GA changed the question. Connectors have no marketplace listing. They appear straight in the end-user panel, and for enterprises they are disabled until an admin turns them on. Except admins had no way to review them, because the Admin Console details link expected a marketplace listing that does not exist. Users still saw connectors they could not use, and when access failed, nothing told them why. And scale meant onboarding every org by hand.",
+      "Connectors appear straight in the end-user panel, disabled until an admin turns them on. But admins had no page to review them, users saw connectors they could not use, and access failed silently. Scale meant onboarding every org by hand.",
     approach:
-      "Governed by default: what a user sees is what their admin has configured, and a disabled connector is hidden, not greyed out. I designed details pages that work without a marketplace listing, reachable from the Admin Console and from inside Express. Then clarity over dead ends. Every way access can fail, a personal account, a shared link you cannot use, an org connection that will not connect, gets a plain message and a next step. No silent failures. Context appears only when needed: the org selector shows up only when a connector's manifest requires org-based secure keys. And for developers, a credential surface that treats scope as a first-class decision: API keys and OAuth secrets, encrypted, scoped globally or to named organizations.",
+      "Governed by default: a user sees what their admin configured, and a disabled connector is hidden, not greyed out. I designed details pages that work without a marketplace listing, from the Admin Console and inside Express. Clarity over dead ends: every way access can fail gets a plain message and a next step. The org selector appears only when a manifest demands it. And for developers, credentials scoped globally or to named organizations, encrypted.",
     work:
-      "Four packages handed to engineering: admin-governed visibility with Admin Console details pages, the full set of end-user access and error states, the in-panel org selector, and the developer credential configuration surface. DACI-run, built directly on the connectors foundation from the year before.",
+      "Four packages to engineering: governed visibility and details pages, access and error states, the org selector, and credential configuration.",
     outcome:
-      "Handed to engineering for GA. It unlocks partner translation services, such as XTM, across enterprise customers, and retires the manual per-org onboarding that limited scale. The part I care most about is the precedent. The governance and credential patterns were drawn once, to be reused: future connector types inherit them, MCP included.",
+      "Handed to engineering for GA. It unlocks partners such as XTM and retires per-org onboarding by hand. The measure to watch: enterprises enabling connectors without our help. And the precedent: the governance and credential patterns were drawn once; future connector types inherit them, MCP included.",
     media: { a: "/images/work/connectors-ga-a.webp", b: "/images/work/connectors-ga-b.webp" },
   },
   {
@@ -55,15 +55,15 @@ const PANELS = [
     title: "In-App Add-on Playground",
     meta: "Adobe Express · Design lead · 4 shipped phases",
     chip: "zero-setup coding, inside the tool",
-    hook: "What if trying a platform's APIs took zero setup? A code playground living inside the design tool itself.",
+    hook: "What if trying a platform's APIs took zero setup?",
     context:
-      "The first hour of add-on development was mostly setup. Install Node, learn a CLI, scaffold a project, wire up a local dev server, all before writing a single line of add-on code. That is a lot to ask of someone who is only curious. The wall did not filter out weak developers. It filtered out the ones who were still deciding, and those were exactly the people Adobe needed.",
+      "Add-on development started with setup: Node, a CLI, scaffolding, a dev server, all before one line of add-on code. The wall filtered out the curious, exactly the people Adobe needed.",
     approach:
-      "I designed the whole thing for one person. Daksh is a solo developer who has already shipped Figma and Canva plugins and is deciding whether Express is worth his weekend. If it worked for him, it would work. We shipped in phases so engineering always had something real in front of developers: first a plain editor with HTML, CSS, iframe JS, and Document JS panes running live against the canvas, then Spectrum alignment and saved sessions, then cloud sessions you could share with a link, then a clean exit to the CLI once you outgrow the playground. The part I care most about is the unglamorous part. Telling you before you overwrite your own work, being honest about what autosave is doing, and getting your session back when something goes wrong. An in-app IDE only earns trust if it never loses anything.",
+      "I designed the whole thing for one person. Daksh has shipped Figma and Canva plugins and is deciding whether Express is worth his weekend. We shipped in phases, always something real in front of developers: a live editor running against the canvas, then saved and shareable cloud sessions, then a clean exit to the CLI. The unglamorous part mattered most: warnings before overwrite, honest autosave, recovery when something breaks. An in-app IDE earns trust by never losing anything.",
     work:
-      "A 29-board journey told through Daksh, detailed designs for every state the playground can be in, and dev specs handed to WXP engineering. We put it in front of real developers during the Phase 2 cycle.",
+      "A 29-board journey told through Daksh, designs for every state, and dev specs to WXP engineering, tested with real developers.",
     outcome:
-      "The playground became the front door. It is where developers try the SDK before committing to anything, and it became the foundation we later extended to connectors and the AI code assistant. The steepest drop-off on the platform used to be environment setup. Now it is a five-minute first win.",
+      "The playground became the front door: where developers try the SDK before committing, and the foundation later extended to connectors and the AI assistant. The steepest drop-off used to be setup. Now it is a five-minute first win.",
     media: { a: "/images/work/playground-a.webp", b: "/images/work/playground-b.webp" },
   },
   {
@@ -75,15 +75,15 @@ const PANELS = [
     title: "Project QuickStart",
     meta: "Adobe Express · Design lead · shipped as BETA",
     chip: "an AI pair-programmer for add-ons",
-    hook: "An AI pair-programmer for add-on development, designed to earn trust, not just generate code.",
+    hook: "Designed to earn trust, not just generate code.",
     context:
-      "Learning the Document API means holding a lot in your head at once. Adobe had a CodeGen model that could help with exactly that. But a model is not a product. We needed a low-stakes way for real developers to put it to work, get something useful out of it, and send accuracy signals back to the team training it.",
+      "Adobe had a CodeGen model that could carry the Document API's load, but a model is not a product: developers needed a low-stakes way to use it and send accuracy signals back.",
     approach:
-      "I kept Phase 1 narrow on purpose: find out whether the model is accurate on real tasks, and collect structured feedback while we do it. Playground integration could wait. The assistant is a chat with scaffolding. Suggested starter prompts teach the model's range and spare you the blank page. Honesty is the part I insisted on. A persistent note that AI output may be inaccurate, visible processing states, and a way to rate every single generation. If you are going to ask people to trust generated code, you have to be plain with them about what it is.",
+      "Phase 1 stayed narrow on purpose: is the model accurate on real tasks, and can we collect structured feedback? The assistant is a chat with scaffolding: starter prompts that teach the model's range, a persistent note that output may be inaccurate, and a rating on every generation. Trust in generated code starts with being plain about what it is.",
     work:
-      "An end-to-end BETA prototype covering the whole loop: prompt, generation, code applied against the live document, feedback. Updated designs with Steph Corrales, a design brief, and DACI alignment with the CodeGen engineering team.",
+      "An end-to-end BETA covering the whole loop, prompt to code applied to the live document to feedback, DACI-aligned with the CodeGen team.",
     outcome:
-      "A working BETA that let Adobe evaluate its own code-generation model with actual add-on developers instead of internal guesses. It was also the first time I designed the thing I now work on every day: AI sitting inside a creative tool, with trust, feedback, and human control built in from the start rather than bolted on later.",
+      "It let Adobe evaluate its own model with real add-on developers. And the first time I designed what I now work on daily: AI inside a creative tool, trust and human control built in, not bolted on.",
     media: { a: "/images/work/quickstart-a.webp", b: "/images/work/quickstart-b.webp" },
   },
   {
@@ -95,15 +95,15 @@ const PANELS = [
     title: "Service Connectors & the Developer Panel",
     meta: "Adobe Express · Design lead · Enterprise Alpha to GA",
     chip: "extensibility beyond add-ons",
-    hook: "Extensibility beyond add-ons: designing how enterprises plug their own AI services directly into Express.",
+    hook: "How enterprises plug their own AI services directly into Express.",
     context:
-      "Add-ons were never going to be the whole story. Enterprises wanted their own services running inside Express: internal translation, rewriting, a custom LLM. Connectors are how that happens, wiring a service straight into the tool. The business wanted faster enterprise onboarding and a real ecosystem. My job was to make building one clear enough that a team could do it without us in the room.",
+      "Enterprises wanted their own services inside Express: translation, rewriting, a custom LLM. My job: make building one clear enough that a team could do it without us in the room.",
     approach:
-      "The manifest already describes a connector's architecture, so I anchored the UI to it with a WYSIWYG editor instead of inventing a second mental model to keep in sync. Everything else leans on what enterprise developers already know: OAuth, API contracts, versioning, private and public listings. I built for the second hundred connectors rather than the first two, with reusable schema conventions and validation. Then I mapped the whole journey, Learn to Set Up to Build to Test to Validate to Submit, and phased it from Enterprise Alpha through Beta to GA. The companion piece is the Developer L1 panel: one launchpad in Express's primary navigation holding docs, developer tools, add-on testing, connector building, and Express MCP integrations, with progressive disclosure so a newcomer is not staring at all of it at once.",
+      "The manifest already describes a connector's architecture, so a WYSIWYG editor anchors the UI to it instead of inventing a second mental model. Everything else leans on what enterprise developers already know: OAuth, contracts, versioning. Built for the second hundred connectors, not the first two, phased Enterprise Alpha to GA. The companion piece, the Developer L1 panel: one launchpad for docs, tools, testing, connectors, and Express MCP, with progressive disclosure.",
     work:
-      "Design briefs, journey maps, and detailed designs for the unified surface: mixed add-on and connector listings, playground sessions typed by integration, connector settings, publish, private-link and insights views, and the deletion and lifecycle flows that closed a gap developers had lived with for years.",
+      "Journey maps and detailed designs: mixed listings, typed playground sessions, publish and private-link views, and lifecycle flows developers had waited years for.",
     outcome:
-      "One coherent surface where add-ons, connectors, and MCP integrations sit side by side. It is the interaction backbone for Express moving from plugins that wait for a click to services and agents that act on their own.",
+      "One coherent surface where add-ons, connectors, and MCP integrations sit side by side: the interaction backbone for Express moving from plugins that wait for a click to agents that act.",
     media: { a: "/images/work/connectors-a.webp" },   // slot b is a redraw
   },
   {
@@ -115,15 +115,15 @@ const PANELS = [
     title: "Persona Definitions for the AI Era",
     meta: "Adobe Developer Experience · Research & design lead",
     chip: "a sixth archetype: the Next-Gen Developer",
-    hook: "AI did not just change the tools developers use. It changed who developers are. The persona system had to catch up.",
+    hook: "AI changed who developers are, not just the tools they use. The persona system had to catch up.",
     context:
-      "Adobe's developer archetypes were written before AI changed how people build. Not one of them mentioned an AI workflow, which by then was the main way many developers worked. Low-code and no-code tools had smudged the lines between the archetypes we did have, and modern realities like CI/CD, containers, and security scanning were missing altogether. Personas that are out of date are not harmless. They quietly aim your tools, your docs, and your support at people who no longer exist.",
+      "Adobe's developer archetypes predate AI. Not one mentioned an AI workflow, by then the main way many developers worked. Stale personas are not harmless: they quietly aim your tools, docs, and support at people who no longer exist.",
     approach:
-      "I ran this as a research program, not a survey: a review of Adobe's internal research, external benchmarks, interviews with experts and stakeholders inside the company, and interviews with third-party developers. Then I went archetype by archetype and asked what AI had changed about motivation, needs, and pain points. The answer kept pointing at someone who was not on our list. So I added a sixth archetype, the Next-Gen Developer. Early in their career, treats AI as a normal part of learning and building, and needs AI-native learning paths, explanations of generated code they can actually trust, and debugging that does not assume ten years of experience.",
+      "I ran it as a research program: internal research, external benchmarks, interviews inside and outside Adobe. Archetype by archetype: what had AI changed about motivation, needs, and pain points? The answer kept pointing at someone missing. So I added the sixth, the Next-Gen Developer: early career, AI as a normal part of building, needing AI-native learning paths and generated code they can trust.",
     work:
-      "A design brief, a deep-dive analysis deck, and a one-pager mapping all six archetypes across description, motivation, needs, pain points, and technical skill. Each persona is written in first person and annotated with what AI changed.",
+      "A brief, an analysis deck, and a one-pager mapping all six archetypes, written in first person and annotated with what AI changed.",
     outcome:
-      "A persona framework the extensibility org could actually plan against. The playground, the code assistant, connectors, and MCP all trace back to a stated AI-era need rather than a hunch. The thesis it landed on is simple: every one of these archetypes is moving toward AI-augmented development.",
+      "A framework the org can plan against: the playground, the assistant, connectors, and MCP all trace to a stated AI-era need, not a hunch. Every archetype is moving toward AI-augmented development.",
     media: {},                                       // both slots are redraws
   },
   {
@@ -135,15 +135,15 @@ const PANELS = [
     title: "First Mile: The Developer's First Hour",
     meta: "Adobe Express · Design lead",
     chip: "metric: time-to-first-build",
-    hook: "The first successful build is a design problem. Time-to-first-build is the metric that matters.",
+    hook: "The first successful build is a design problem.",
     context:
-      "New developers were not failing at the hard part. They were stalling at the beginning. Activating Dev Mode, accepting the Developer Terms of Use, creating a first listing, testing an add-on. Each one small on its own, and all of them together enough to lose people before they ever built anything. That stretch is what First Mile went after.",
+      "New developers stalled at the beginning: Dev Mode, terms, a first listing, testing. Each small alone, together enough to lose people before they built anything.",
     approach:
-      "I scoped Phase 1 to the three moments with the most friction: Dev Mode and terms, creating the first listing, and testing. I held every decision against Adobe's Quality Framework of Useful, Usable, Modern, plus one rule of my own: answer the developer's next question before they have to ask it. Then I worked across product, DevRel, and design so the in-app path, the CLI, and the developer console feel like one continuous thing instead of three products that happen to share a login.",
+      "Phase 1 went after the three worst frictions: Dev Mode and terms, the first listing, and testing. One rule above Adobe's Quality Framework: answer the developer's next question before they ask it. Product, DevRel, and design worked together so the in-app path, the CLI, and the console feel like one thing.",
     work:
-      "A design brief and detailed designs for the whole path from signing in to a first successful test, across Express, developer.adobe.com, and the CLI touchpoints.",
+      "A design brief and detailed designs for the whole path, sign-in to first successful test, across Express, developer.adobe.com, and the CLI.",
     outcome:
-      "Fewer dead ends and a shorter road to a build that works. Time-to-first-build is the number we manage against; the before and after are Adobe's to share. It is the plainest version of the thing I keep arguing for: developer experience deserves the same product-grade care as anything with a marketing budget behind it.",
+      "Fewer dead ends, a shorter road to a working build. Time-to-first-build is the number we manage against; the before and after are Adobe's to share. Developer experience deserves product-grade care.",
     media: { a: "/images/work/first-mile-a.webp", b: "/images/work/first-mile-b.webp" },
   },
   {
@@ -155,15 +155,15 @@ const PANELS = [
     title: "Heuristic Review of the Add-on DX",
     meta: "Adobe Express · Co-lead · 49-page evaluation",
     chip: "measure before you redesign",
-    hook: "Before redesigning anything, measure it. A systematic usability audit of an entire developer platform.",
+    hook: "Before redesigning anything, measure it.",
     context:
-      "Adobe wanted an honest read on the add-on developer experience, end to end, and a list of what to fix in the order it should be fixed. Not impressions. Evidence.",
+      "Adobe wanted an honest read on the add-on developer experience and what to fix, in order. Not impressions. Evidence.",
     approach:
-      "I evaluated six areas, from the add-ons themselves through environment setup, documentation, submission, and support, against six heuristics, and scored each one on a 0 to 4 severity scale. The scale mattered more than it sounds. It forced us to say out loud which problems were worse than the others, which is the part teams usually avoid. Co-authored with design manager Shannon McCready, with the raw notes and scoring published internally next to the deck so anyone could check our work.",
+      "Six areas, add-ons through setup, documentation, submission, and support, scored against six heuristics on a 0 to 4 severity scale. The scale forced us to say which problems were worse, the part teams avoid. Co-authored with Shannon McCready, raw notes published so anyone could check our work.",
     work:
-      "Scored findings for every area, the highlights and the lowlights, and recommendations specific enough to act on: standardized support templates, add-on deletion, submission-status notifications, a searchable snippet repository, documentation for error scenarios, and a real process with DevRel for keeping docs current.",
+      "Scored findings and recommendations specific enough to act on: support templates, add-on deletion, submission notifications, a snippet repository, error docs, and a real docs process with DevRel.",
     outcome:
-      "The verdict was that the add-on developer experience is strong, with named gaps. That became the evidence base for everything that followed: First Mile, the investment in the playground, and the support and documentation changes. Several of the recommendations shipped in later cycles.",
+      "The verdict: strong, with named gaps. It became the evidence base for First Mile and the playground, and several recommendations shipped.",
     media: {},                                       // both slots are redraws
   },
   {
@@ -177,27 +177,27 @@ const PANELS = [
     items: [
       {
         title: "Vision Sprint 2025",
-        note: "Vision lead, with Steph Corrales, for the org's sprint on the future of AI-powered developer experience: export-to-CLI, multi-session cloud storage, deep-linked playground, and the agentic threads connecting playground, assistant, connectors, and MCP.",
+        note: "Vision lead, with Steph Corrales, for the org's sprint on AI-powered developer experience: export-to-CLI, cloud sessions, a deep-linked playground, and the agentic threads connecting it all.",
       },
       {
         title: "Docs IA & Landing Revamp",
-        note: "Restructured developer.adobe.com's information architecture and landing experience with DevRel, with tailored paths for beginner and advanced developers.",
+        note: "Restructured developer.adobe.com's information architecture and landing with DevRel: tailored paths for beginner and advanced developers.",
       },
       {
         title: "Add-on UX Guidelines Framework",
-        note: "A scalable framework for developer-facing UX guidelines, migrated from Adobe XD to developer.adobe.com, with a competitive audit of Miro, Slack, Canva, and Apple.",
+        note: "Developer-facing UX guidelines on developer.adobe.com, informed by a competitive audit of Miro, Slack, Canva, and Apple.",
       },
       {
         title: "Firefly + Creative Cloud APIs Microsite",
-        note: "A Phase-1 marketing and landing experience for the bundled APIs: definitions, business value, use-case buckets, code samples, and lead-gen, shipped for the Summit moment.",
+        note: "Phase-1 marketing and landing for the bundled APIs: definitions, use cases, code samples, lead-gen, shipped for Summit.",
       },
       {
         title: "Project Dragonfly",
-        note: "A live demo of Firefly APIs for Adobe Summit decision-makers: localize campaigns, personalize assets, accelerate merchandising. Generative AI made tangible for a C-suite audience.",
+        note: "A live Firefly APIs demo for Summit decision-makers: localize, personalize, accelerate merchandising. Generative AI made tangible for the C-suite.",
       },
       {
         title: "Horizon Portal",
-        note: "A framework for information-rich views in Adobe's internal engineering platform: customizable widgets, standardized tables and detail views, and real-time state for deployments and incidents.",
+        note: "Information-rich views for Adobe's internal engineering platform: customizable widgets, standardized tables, real-time state for deployments and incidents.",
       },
     ],
     media: {},
@@ -213,15 +213,15 @@ const PANELS = [
     title: "St. Jude Donor Loyalty",
     meta: "ALSAC / St. Jude · Lead design",
     chip: "+22% repeat giving · +5% average gift",
-    hook: "Repeat donors were quietly slipping away from a $2.2B mission. The fix was not louder asks. It was a product.",
+    hook: "Repeat donors were quietly slipping away from a $2.2B mission. The fix was a product, not louder asks.",
     context:
-      "People gave once, then drifted. Not because they stopped caring, but because nothing ever told them what their gift actually did. St. Jude was very good at finding new donors and quietly losing them. With demand for services still growing, the mission did not need more reach. It needed a reason to come back.",
+      "People gave once, then drifted: nothing ever told them what their gift did. St. Jude was very good at finding new donors and quietly losing them.",
     approach:
-      "The hypothesis was simple. If we meet one-time digital donors at a few points along a loyalty journey, they will stay for the next one. So we built a product that runs quietly behind a donor's profile, showing the tangible impact of every gift through personalized stories, with incentives along the way. I chose prototype discipline over platform ambition. We tested the experiences as XD prototypes with real people, then built the simplest possible version on Adobe Experience Manager using tools the organization already owned. It ran for a full year with more than 30,000 donors, and it opted people out automatically if they stopped engaging or reached the goal they had set.",
+      "The hypothesis: meet one-time digital donors along a loyalty journey and they stay for the next gift. A product behind the donor's profile, showing what every gift did through personalized stories. Prototype discipline over platform ambition: tested with real people, built the simplest version on Adobe Experience Manager, run a full year with more than 30,000 donors.",
     work:
-      "Onboarding, dashboard, impact reporting, and education flows. A complete product designed, tested, and delivered inside a nonprofit's existing stack.",
+      "Onboarding, dashboard, impact reporting, and education flows, designed, tested, and delivered inside a nonprofit's existing stack.",
     outcome:
-      "Repeat donations rose 22% and the average gift grew 5%. The part that stayed with me was the feedback. Donors said they felt more valued and more connected to the mission, because for the first time they could see what their money did. Philanthropy is a relationship business. Relationships can be designed.",
+      "Repeat donations rose 22% and the average gift grew 5%. Donors said they felt more connected because, for the first time, they could see what their money did. Philanthropy is a relationship business. Relationships can be designed.",
     media: { a: "/images/work/loyalty.webp" },        // slot b is a redraw
   },
   {
@@ -235,12 +235,12 @@ const PANELS = [
     chip: "a surge in donors aged 18 to 35",
     hook: "Younger donors, transparent giving, lower overhead. Blockchain rails offered all three, if the experience could feel human instead of financial.",
     context:
-      "St. Jude wanted to reach a younger, tech-comfortable generation, and the usual channels were not doing it. Three things had to be true at once. Donors had to see exactly where their money went, the overhead had to come down, and giving had to stay simple. Trust in blockchain had risen far enough to make a micro-donation platform worth trying.",
+      "St. Jude wanted a younger generation the usual channels were not reaching. Three things at once: donors see exactly where money goes, overhead comes down, giving stays simple.",
     approach:
-      "A micro-donation site on blockchain rails. Small gifts, minimal fees, and every donation written as a transparent, immutable record a donor can follow. The mechanics are financial, so the experience could not be. We made it something you grow instead: badges for milestones, and a sequin forest that fills in as the collective gives, one donation at a time. Crypto underneath, planting something above.",
-    work: "The full giving experience, from a first visit to a personal stake in a forest that belongs to everybody.",
+      "Micro-donations on blockchain rails: minimal fees, every donation a transparent, immutable record. The mechanics are financial, so the experience could not be: badges for milestones, and a sequin forest that fills in as the collective gives.",
+    work: "The full giving experience, from first visit to a personal stake in a forest that belongs to everybody.",
     outcome:
-      "A surge in giving from 18 to 35 year olds compared to the traditional platforms, and a sharp drop in administrative overhead. Emerging technology and philanthropy do not merely coexist. They compound.",
+      "A surge in giving from 18 to 35 year olds and a sharp drop in administrative overhead. Technology and philanthropy do not merely coexist. They compound.",
     media: { a: "/images/work/sequin-forest.webp", b: "/images/work/sequin-forest-b.webp" },
   },
   {
@@ -253,7 +253,7 @@ const PANELS = [
     meta: "ALSAC / St. Jude · User testing, UX/UI, development",
     chip: "$2.2B mission · five years of iteration",
     hook: "The most important form in childhood cancer. Five years of refinement.",
-    body: "stjude.org/donate is where the mission actually gets funded, and I spent five years making that path shorter. Continuous, test-driven redesign: user testing, iteration, and a mobile-first rebuild of every step between impulse and impact. New channels followed, from crypto giving to an Amazon storefront, each one turning a modern surface into a way to fund the work.",
+    body: "stjude.org/donate is where the mission gets funded. I spent five years making that path shorter: test-driven iteration and a mobile-first rebuild of every step between impulse and impact. New channels followed, crypto giving to an Amazon storefront.",
     media: { a: "/images/work/donation.webp" },
   },
   {
@@ -266,7 +266,7 @@ const PANELS = [
     meta: "ALSAC / St. Jude · Ideation, UX design",
     chip: "featured at CES · built with Meta",
     hook: "Walk the halls of St. Jude from anywhere on Earth.",
-    body: "Most people will never set foot on the St. Jude campus, and presence is what turns sympathy into commitment. So we built the campus in VR with Meta. Donors walk the halls and meet the people who work there in first person. Comfort-first interaction, and narrative pacing instead of spectacle. It was featured at the Consumer Electronics Show.",
+    body: "Most people will never set foot on campus, and presence is what turns sympathy into commitment. So we built the campus in VR with Meta: donors walk the halls and meet the people who work there. Comfort-first interaction, narrative pacing over spectacle. Featured at CES.",
     media: { a: "/images/work/hall-of-heroes.webp" },
   },
   {
@@ -280,19 +280,19 @@ const PANELS = [
     items: [
       {
         title: "St. Jude Virtual Tour",
-        note: "Ideation, UI and UX design, and user testing for a virtual walk through the campus most donors will never visit.",
+        note: "A virtual walk through the campus most donors will never visit.",
       },
       {
         title: "St. Jude Amazon Merch",
-        note: "Design, ideation, and implementation of a branded merchandise storefront: a low-cost way to develop Amazon as a fundraising platform.",
+        note: "A branded merchandise storefront: a low-cost way to develop Amazon as a fundraising platform.",
       },
       {
         title: "This Shirt Saves Lives Vending Machine",
-        note: "Ideation, UX and UI design, and build for a physical vending machine that turns a t-shirt into a monthly donor commitment.",
+        note: "A vending machine that turns a t-shirt into a monthly donor commitment.",
       },
       {
         title: "Immersive Storytelling initiative",
-        note: "Kicked off the innovation program that grew into the VR, AR, and IoT practice behind Hall of Heroes and the Virtual Tour.",
+        note: "Kicked off the program that became the VR, AR, and IoT practice behind Hall of Heroes and the Virtual Tour.",
       },
     ],
     media: {},
@@ -309,7 +309,7 @@ const PANELS = [
     meta: "Lokion, SimpleFocus, Hilton · Lead design",
     chip: "new interfaces win by translating trust",
     hook: "Agency work in the years before mobile-first was a strategy.",
-    body: "Nokia, FedEx, Hilton, ServiceMaster, Viking, Cellular South, First Tennessee. I led design on Viking's line of digital ranges, on the redesign of First Tennessee's online banking, and on Hilton's Android booking application, one of the first serious hotel booking apps, drawn for thumbs and small screens back when every kilobyte and every keystroke cost something. A luxury stove and a bank taught me the same lesson, and I have never stopped using it. New interfaces do not win by being new. They win by translating trust people already have.",
+    body: "Nokia, FedEx, Hilton, ServiceMaster, Viking, Cellular South, First Tennessee. I led design on Viking's digital ranges, First Tennessee's online banking, and Hilton's Android booking app, drawn for thumbs when every kilobyte cost something. A stove and a bank taught me the same lesson: new interfaces do not win by being new. They win by translating trust people already have.",
     media: {},                                       // slot a is a redraw
   },
 
@@ -324,15 +324,15 @@ const PANELS = [
     items: [
       {
         title: "Answer the next question before it is asked.",
-        note: "Good developer experience is anticipation. Every screen should already contain the answer to what a developer is about to wonder, whether that is what autosave is doing or what happens after submit.",
+        note: "Good developer experience is anticipation: every screen already holds the answer to what a developer is about to wonder.",
       },
       {
         title: "Map where an agent should act, and where it must ask.",
-        note: "Software that moves on its own still answers to the person in the loop. The craft of agentic UX is drawing that line deliberately: confirmation where it matters, autonomy where it earns it.",
+        note: "Software that moves on its own still answers to the person in the loop: confirmation where it matters, autonomy where it earns it.",
       },
       {
         title: "New interfaces win by translating trust.",
-        note: "A stove, a bank, a hotel, a model that writes code. People do not adopt new technology because it is new. They adopt it when it carries the trust they already have somewhere familiar.",
+        note: "A stove, a bank, a hotel, a model that writes code: people adopt new technology when it carries trust they already have somewhere familiar.",
       },
     ],
     media: {},
@@ -344,8 +344,8 @@ const PANELS = [
     tick: "now",
     year: "Today",
     era: "Now",
-    title: "Users at the center.",
-    hook: "I believe that by putting users at the center of the design and development process, products become more effective, more efficient, and more delightful to use.",
+    title: "The through-line.",
+    hook: "I design the moment a person decides to trust a new system, whether that system is a stove, a bank, or an agent that writes code. Twenty-five years in, that moment is still the job.",
     email: "m@ttladner.co",
   },
 ];
@@ -440,9 +440,9 @@ const ALT = {
 // green circle, a permissions wall) reads as evidence rather than a glitch.
 const CAPS = {
   "connectors-ga:a":
-    "Governed by default: the Admin Console role that turns a connector on, the permissions behind it, and a details page that works without a marketplace listing.",
+    "Governed by default: the role that turns a connector on, the permissions behind it, and a details page with no marketplace listing.",
   "connectors-ga:b":
-    "Clarity over dead ends: connected, down with a retry, denied with a next step. Credentials are scoped globally or to named organizations, so a key has a blast radius an admin can reason about.",
+    "Clarity over dead ends: connected, down with a retry, denied with a next step. Credentials scoped so a key has a blast radius an admin can reason about.",
   "playground:b":
     "Four of 29 journey boards: the persona, the entry point, a script run against the live canvas, and the phased road to what shipped.",
   "quickstart:a":
