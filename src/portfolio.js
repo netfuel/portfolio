@@ -28,6 +28,26 @@ const PANELS = [
   // ── Adobe · Extensibility · 2023 – Present ──────────────────────────────
   {
     kind: "study",
+    slug: "connectors-ga",
+    chapter: "Adobe",
+    tick: "2026",
+    year: "2026",
+    title: "Translate Connectors: Enterprise GA",
+    meta: "Adobe Express · Design lead · handed to engineering",
+    chip: "governed by default",
+    hook: "Extensibility grows up. Who can use a connector, who decides, and what happens when the answer is no.",
+    context:
+      "Taking connectors to enterprise GA changed the question. Connectors have no marketplace listing. They appear straight in the end-user panel, and for enterprises they are disabled until an admin turns them on. Except admins had no way to review them, because the Admin Console details link expected a marketplace listing that does not exist. Users still saw connectors they could not use, and when access failed, nothing told them why. And scale meant onboarding every org by hand.",
+    approach:
+      "Governed by default: what a user sees is what their admin has configured, and a disabled connector is hidden, not greyed out. I designed details pages that work without a marketplace listing, reachable from the Admin Console and from inside Express. Then clarity over dead ends. Every way access can fail, a personal account, a shared link you cannot use, an org connection that will not connect, gets a plain message and a next step. No silent failures. Context appears only when needed: the org selector shows up only when a connector's manifest requires org-based secure keys. And for developers, a credential surface that treats scope as a first-class decision: API keys and OAuth secrets, encrypted, scoped globally or to named organizations.",
+    work:
+      "Four packages handed to engineering: admin-governed visibility with Admin Console details pages, the full set of end-user access and error states, the in-panel org selector, and the developer credential configuration surface. DACI-run, built directly on the connectors foundation from the year before.",
+    outcome:
+      "Handed to engineering for GA. It unlocks partner translation services, such as XTM, across enterprise customers, and retires the manual per-org onboarding that limited scale. The part I care most about is the precedent. The governance and credential patterns were drawn once, to be reused: future connector types inherit them, MCP included.",
+    media: { a: "/images/work/connectors-ga-a.webp", b: "/images/work/connectors-ga-b.webp" },
+  },
+  {
+    kind: "study",
     slug: "playground",
     chapter: "Adobe",
     tick: "2025",
@@ -385,6 +405,10 @@ const placeholderSVG = (slug, label) => {
 
 // Alt text for the real captures. Redraws carry their own aria-label.
 const ALT = {
+  "connectors-ga:a":
+    "Admin governance for connectors: the Admin Console roles table, a role granting specific connectors, the in-panel connector menu, and the details page with Connect and Configure.",
+  "connectors-ga:b":
+    "End-user and developer trust states: service connected, service down with a retry, access denied with a documentation link, and an API key scoped globally or to specific organizations.",
   "playground:a":
     "The in-app playground: script and add-on panes running live against the Adobe Express canvas, with the console open.",
   "playground:b":
@@ -415,6 +439,10 @@ const ALT = {
 // A caption names what the reader is looking at so a detail (a generated
 // green circle, a permissions wall) reads as evidence rather than a glitch.
 const CAPS = {
+  "connectors-ga:a":
+    "Governed by default: the Admin Console role that turns a connector on, the permissions behind it, and a details page that works without a marketplace listing.",
+  "connectors-ga:b":
+    "Clarity over dead ends: connected, down with a retry, denied with a next step. Credentials are scoped globally or to named organizations, so a key has a blast radius an admin can reason about.",
   "playground:b":
     "Four of 29 journey boards: the persona, the entry point, a script run against the live canvas, and the phased road to what shipped.",
   "quickstart:a":
