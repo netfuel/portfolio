@@ -667,11 +667,13 @@ const buildDOM = () => {
 const init = () => {
   buildDOM();
 
-  // Reuse the homepage's dust-and-light background (no word cloud / title)
-  const atmosphere = import("./atmosphere.js").then((m) => m.initAtmosphere());
+  // Reuse the homepage's dust-and-light background (no word cloud / title).
+  // It fades itself in when it arrives and never gates the loader.
+  import("./atmosphere.js").then((m) => m.initAtmosphere());
 
-  // Same preloader, tracking real milestones, then hand off into the scroll
-  runLoader([document.fonts.ready, atmosphere]).then(() => {
+  // Same preloader, waiting on type alone (capped), then hand off into the scroll
+  const type = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 900))]);
+  runLoader([type]).then(() => {
     import("./portfolio-scroll.js").then((m) => m.initPortfolioScroll());
   });
 };

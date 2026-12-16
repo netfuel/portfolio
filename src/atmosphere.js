@@ -117,6 +117,9 @@ export function initAtmosphere() {
   const canvas = document.createElement("canvas");
   canvas.id = "atmosphere";
   canvas.setAttribute("aria-hidden", "true");
+  // The loader no longer waits for this chunk - ease in instead of popping
+  canvas.style.opacity = "0";
+  canvas.style.transition = "opacity 1.4s ease";
   document.body.prepend(canvas);
 
   const gl = canvas.getContext("webgl", {
@@ -224,6 +227,8 @@ export function initAtmosphere() {
 
   if (reduced) {
     renderFrame();
+    canvas.style.transition = "none";
+    canvas.style.opacity = "1";
     return;
   }
 
@@ -234,6 +239,8 @@ export function initAtmosphere() {
       renderFrame();
     };
     tick();
+    // First frame is on screen - reveal
+    requestAnimationFrame(() => { canvas.style.opacity = "1"; });
   };
 
   const stop = () => {

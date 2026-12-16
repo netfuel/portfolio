@@ -18,8 +18,8 @@ export function runLoader(tasks) {
   const countEl = el.querySelector("[data-count]");
   const lines = el.querySelectorAll(".loader__line");
 
-  const MIN_TIME = 900;   // brief by design: the loader is an entrance, not an act
-  const MAX_TIME = 4000;  // never trap — force completion if something hangs
+  const MIN_TIME = 450;   // brief by design: the loader is an entrance, not an act
+  const MAX_TIME = 1500;  // hard reveal budget — content never waits longer than this
   const start = performance.now();
 
   // A reader who moves is a reader who is ready — any input skips the wait
@@ -82,31 +82,31 @@ export function runLoader(tasks) {
     // The progress line becomes the seam — the page splits open along it,
     // then the circle drops into the hero and splashes like a stone in water
     gsap.timeline()
-      .to(lines, { opacity: 0, duration: 0.45, ease: "power1.out" }, 0.4)
+      .to(lines, { opacity: 0, duration: 0.3, ease: "power1.out" }, 0.2)
       .to(el.querySelector(".loader__panel--top"), {
-        yPercent: -100, duration: 1.05, ease: "power4.inOut",
-      }, 0.5)
+        yPercent: -100, duration: 0.85, ease: "power4.inOut",
+      }, 0.3)
       .to(el.querySelector(".loader__panel--bottom"), {
-        yPercent: 100, duration: 1.05, ease: "power4.inOut",
-      }, 0.5)
-      .set(el, { pointerEvents: "none" }, 1.0)
+        yPercent: 100, duration: 0.85, ease: "power4.inOut",
+      }, 0.3)
+      .set(el, { pointerEvents: "none" }, 0.7)
       .add(() => {
         document.documentElement.classList.remove("loading");
         resolveDone(); // hero intro begins while the curtains are still parting
-      }, 1.0)
+      }, 0.7)
       // The circle falls away from the camera — shrinking into the hero's
       // center like a stone dropped from above, splashing where it lands
       .to(badge, {
-        scale: 0.12, duration: 0.7, ease: "power2.in",
-      }, 0.95)
-      .add(splash, 1.65)
-      .to(badge, { scale: 0, opacity: 0, duration: 0.25, ease: "power3.out" }, 1.65)
+        scale: 0.12, duration: 0.55, ease: "power2.in",
+      }, 0.65)
+      .add(splash, 1.2)
+      .to(badge, { scale: 0, opacity: 0, duration: 0.25, ease: "power3.out" }, 1.2)
       .set(el, { display: "none" })
       .add(() => el.remove());
   };
 
   const render = () => {
-    state.shown += (state.target - state.shown) * 0.085;
+    state.shown += (state.target - state.shown) * (allDone ? 0.3 : 0.16);
     countEl.textContent = String(Math.round(state.shown * 100));
     const sx = `scaleX(${state.shown.toFixed(4)})`;
     lines.forEach((l) => { l.style.transform = sx; });
@@ -117,7 +117,7 @@ export function runLoader(tasks) {
     if (!exiting && !held && allDone && (skipped || performance.now() - start >= MIN_TIME)) {
       // Let the displayed value catch up to 100 before the curtain moves
       state.target = 1;
-      if (state.shown > 0.995) exit();
+      if (state.shown > 0.985) exit();
     }
   };
   gsap.ticker.add(render);

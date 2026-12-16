@@ -41,11 +41,15 @@ const initClock = () => {
 const init = () => {
   initRevealEmail();
   initClock();
-  // Three.js loads as an async chunk so the typography never waits on it
-  const atmosphere = import("./atmosphere.js").then((m) => m.initAtmosphere());
-  const cloud = import("./word-cloud.js").then((m) => m.initWordCloud());
-  // The loader tracks real milestones, then hands off into the hero intro
-  runLoader([document.fonts.ready, atmosphere, cloud]).then(() => {
+  // Three.js loads as an async chunk so the typography never waits on it.
+  // Neither chunk gates the loader: the atmosphere and word cloud fade
+  // themselves in whenever they arrive.
+  import("./atmosphere.js").then((m) => m.initAtmosphere());
+  import("./word-cloud.js").then((m) => m.initWordCloud());
+  // The loader waits on type alone, capped so a slow font CDN can never
+  // hold the page; the font swaps in on arrival if it loses the race
+  const type = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 900))]);
+  runLoader([type]).then(() => {
     initAnimations();
     // Below the fold — loads after the loader so it never delays first paint
     import("./ventures-papers.js").then((m) => m.initVenturePapers());
